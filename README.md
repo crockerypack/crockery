@@ -46,7 +46,8 @@ Old paths (`/practice`, `/app`, `/refusals`, `/proof`, `/docs`, `/keeper`, `/dow
 ## CLI (`crockery`, package `crockery-cli`)
 
 ```sh
-npm install -g crockery-cli
+npm run pack                                  # -> dist/crockery-cli-0.1.0.tgz
+npm install -g ./dist/crockery-cli-0.1.0.tgz
 crockery keeper  --port 5741 --data ./keeper-data
 crockery split   --keepers URL1,URL2,URL3,URL4,URL5 --card card.json --lock wallet-backup.txt
 crockery recover --card card.json --use 1,3,5 --open wallet-backup.txt.crockery

@@ -418,7 +418,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
 @media (max-width:760px){.pair{grid-template-columns:1fr}}
 /* lighthouse fix: room for the answer and the key fingerprint before the first reply, so the cards do not grow */
 #psum{min-height:2lh}.lampk .st{min-height:2lh}.lampk .meta{min-height:3lh;overflow-wrap:anywhere}
-/* CA, X, GitHub, npm: cut tags in the hero, top right */
+/* CA, X, GitHub: cut tags in the hero, top right */
 .hero-links{position:absolute;z-index:5;top:24px;right:max(var(--g),calc(50% - 616px));display:flex;gap:8px;list-style:none;margin:0;padding:0}
 .hero-links li{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;background:rgba(8,9,11,.86);border-left:4px solid var(--acid);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);font:600 .875rem/1 var(--t);color:var(--ink)}
 .hero-links li:has(a){padding:0}

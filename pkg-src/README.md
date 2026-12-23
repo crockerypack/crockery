@@ -12,10 +12,10 @@ this package.
 
 ## Install
 
-Node 20.19 or newer.
+Node 20.19 or newer. The package is not on the npm registry: download the file from https://crockerypack.xyz/get.
 
 ```sh
-npm install -g crockery-cli
+npm install -g ./crockery-cli-0.1.0.tgz
 crockery help
 ```
 

@@ -60,7 +60,7 @@ test("CA plate stays empty before launch; empty links never render; saved links 
     assert.doesNotMatch(home, /Buy on Pons/);
     assert.doesNotMatch(home, /href="https:\/\/x\.com\//);
     assert.doesNotMatch(home, /href=""/);
-    assert.match(home, /npm <small>not published yet/); // points to /get, a real page
+    assert.match(home, /CLI <small>download the package file/); // points to /get, a real page
     const save = await fetch(s.base + "/api/links", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: s.pw, ca: "0x" + "ab".repeat(20), x: "@crockery_test", github: "https://github.com/example/crockery" }) });
     assert.equal(save.status, 200);
     home = await (await fetch(s.base + "/")).text();

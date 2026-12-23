@@ -33,16 +33,16 @@ export function plate(l, ticker, launched = false) {
   return `<span class="lbl">CA</span><div class="ca-val"><b>$${esc(ticker)}</b><span class="mono">${esc(l.ca)}</span></div><div class="ca-act"><button class="btn ghost" type="button" data-copy="${esc(l.ca)}">Copy</button><a class="btn" href="${esc(l.pons)}" rel="noopener">Buy on Pons</a>${l.chart ? `<a class="btn ghost" href="${esc(l.chart)}" rel="noopener">Chart</a>` : ""}</div>`;
 }
 export const strip = plate;
-/** Stickers on the lamp post: only links that exist. npm points to the package file on /get until a registry link is set. */
+/** Stickers on the lamp post: only links that exist. The CLI one points to the package file on /get. */
 export function stickers(l) {
   const out = [];
   if (l.x) out.push(`<li><a href="https://x.com/${esc(l.x)}" rel="noopener">X <small>@${esc(l.x)}</small></a></li>`);
   if (l.github) out.push(`<li><a href="${esc(l.github)}" rel="noopener">GitHub <small>source</small></a></li>`);
   if (!l.x && !l.github) out.push(`<li><span class="empty">X and GitHub go up here when they exist.</span></li>`);
-  out.push(l.npm ? `<li><a href="${esc(l.npm)}" rel="noopener">npm <small>crockery-cli</small></a></li>` : `<li><a href="/get">npm <small>not published yet: get the .tgz</small></a></li>`);
+  out.push(`<li><a href="/get">CLI <small>download the package file</small></a></li>`);
   return out.join("");
 }
-/** CA, X, GitHub and npm in the hero. All four always show; one that does not exist yet says so and is not a link. */
+/** CA, X and GitHub in the hero. All three always show; one that does not exist yet says so and is not a link. */
 export function heroLinks(l, ticker, launched = false) {
   const item = (href, name, value) => href
     ? `<li><a href="${esc(href)}" rel="noopener"><b>${name}</b><span>${esc(value)}</span></a></li>`
@@ -50,7 +50,7 @@ export function heroLinks(l, ticker, launched = false) {
   const ca = l.ca && launched && ticker
     ? `<li class="hl-ca"><b>CA</b><span class="mono" title="${esc(l.ca)}">${esc(l.ca.slice(0, 6))}…${esc(l.ca.slice(-4))}</span><button type="button" data-copy="${esc(l.ca)}" aria-label="Copy the contract address">Copy</button></li>`
     : `<li class="hl-ca off"><b>CA</b><span>not launched yet</span></li>`;
-  return ca + item(l.x && `https://x.com/${l.x}`, "X", `@${l.x}`) + item(l.github, "GitHub", "source") + item(l.npm, "npm", "crockery-cli");
+  return ca + item(l.x && `https://x.com/${l.x}`, "X", `@${l.x}`) + item(l.github, "GitHub", "source");
 }
 /** Social links in the footer. Nothing is shown for a link that is not set. */
 export function footLinks(l) {
