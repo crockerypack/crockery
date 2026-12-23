@@ -1,0 +1,45 @@
+<!--meta {"title":"Evidence | Crockery","desc":"Five refusals you can run live against the practice keepers, the test suite, the research note's own vectors, and what is demo.","path":"/evidence","js":"evidence","page":"evidence"}-->
+<header class="page-head">
+  <h1>Evidence</h1>
+  <p class="sub">Don't take the dog's word for it. Make it refuse, live, and read what was tested.</p>
+  <span class="sign">It says no</span>
+</header>
+
+<section class="sec" aria-labelledby="e1">
+  <h2 id="e1">Make it refuse</h2>
+  <p>Each button makes a new practice name, sets it up at the five practice keepers, and then does something that must fail. The result is what the keepers and your browser answered just now.</p>
+  <div class="honest"><p>These run against the practice keepers on this site: five keepers on one machine, one operator. They show that the rules hold. They cannot show that real keepers are independent.</p></div>
+  <p><button class="btn" id="all" type="button">Run all five</button></p>
+  <div class="cases" id="cases">{{cases}}</div>
+</section>
+
+<section class="sec" aria-labelledby="e2">
+  <h2 id="e2">Counted, not claimed</h2>
+  <div class="numbers" id="numbers">
+    <div><b>{{f.guess0}} / {{f.guess1}} / {{f.guess2}}</b><span>most guesses with 0, 1, 2 crooked keepers, cap {{f.B}}</span></div>
+    <div><b id="n-tests">{{ntests}}</b><span>automated tests passing, last run <span id="n-when">{{nwhen}}</span></span></div>
+    <div><b>20 / 20</b><span>tickets that match the note's own program bit for bit (vectors/note-ppss-compat.json)</span></div>
+    <div><b>6 / 6</b><span>of the note's own tests (TwoRounds) passing when we ran them</span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="e3">
+  <h2 id="e3">What the tests cover</h2>
+  <p>From the last full run of <code>npm test</code> on the build machine. The same suite runs from a clean copy of the repository folder.</p>
+  <ul class="testlist" id="tests">{{tests}}</ul>
+</section>
+
+<section class="sec" aria-labelledby="e4">
+  <h2 id="e4">Real, demo, planned</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Thing</th><th scope="col">Status</th><th scope="col">How to check</th></tr></thead>
+    <tbody>
+      <tr><td>Protocol, keeper, CLI</td><td>Real code, runs</td><td>Tests above; <a href="/get">download</a> and run it</td></tr>
+      <tr><td>Practice keepers on this site</td><td>Demo: five processes, one machine, one operator</td><td><a href="/pulse">Pulse</a> shows them</td></tr>
+      <tr><td>The dogs on the front page</td><td>Demo: real protocol, five keepers inside your browser tab</td><td>The practice address changes with every fresh start</td></tr>
+      <tr><td>Independent keepers run by different people</td><td>Not running anywhere yet</td><td><a href="/manual#keeper">Run one for a friend</a></td></tr>
+      <tr><td>Audit</td><td>None</td><td>Not audited, not proven</td></tr>
+      <tr><td>Token</td><td>Planned; no token exists</td><td>The CA plate on the front page stays empty until launch</td></tr>
+    </tbody>
+  </table></div>
+</section>

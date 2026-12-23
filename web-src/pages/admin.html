@@ -1,0 +1,22 @@
+<!--meta {"title":"Admin | Crockery","desc":"Set the contract address and links.","path":"/admin","js":"admin","page":"admin"}-->
+<header class="page-head">
+  <h1>Admin</h1>
+  <p class="sub">Saving updates every page at once, with no rebuild. The CA and ticker stay hidden until brand.json says launched. Empty fields show nothing, never a dead link.</p>
+  <span class="sign">Staff only</span>
+</header>
+<section class="sec">
+  <form id="f">
+    <label for="ca">Contract address (CA)</label><input id="ca" name="ca" maxlength="42" spellcheck="false" autocomplete="off" placeholder="0x...">
+    <label for="x">X handle</label><input id="x" name="x" maxlength="60" spellcheck="false" autocomplete="off" placeholder="@handle">
+    <label for="pons">Buy link (filled from the CA when empty)</label><input id="pons" name="pons" maxlength="300" spellcheck="false" autocomplete="off" placeholder="https://">
+    <label for="chart">Chart link</label><input id="chart" name="chart" maxlength="300" spellcheck="false" autocomplete="off" placeholder="https://">
+    <label for="github">GitHub link</label><input id="github" name="github" maxlength="300" spellcheck="false" autocomplete="off" placeholder="https://github.com/name/repo">
+    <label for="npm">npm link (only once the package is published)</label><input id="npm" name="npm" maxlength="300" spellcheck="false" autocomplete="off" placeholder="https://www.npmjs.com/package/crockery-cli">
+    <label for="password">Admin password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+    <div class="act" style="margin-top:20px"><button class="btn">Save</button></div>
+  </form>
+  <p class="no" id="err" role="alert" hidden></p>
+  <h2 style="margin-top:40px">Saved now</h2>
+  <div class="tablewrap"><table><tbody id="live"></tbody></table></div>
+  <p id="done" class="fine"></p>
+</section>

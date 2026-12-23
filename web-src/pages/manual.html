@@ -1,0 +1,141 @@
+<!--meta {"title":"Manual | Crockery","desc":"The protocol, the model it is proven in, every difference from the research note, how to run a keeper, the command line, which parts rest on hash functions, and the limits.","path":"/manual","js":"manual","page":"manual"}-->
+<header class="page-head">
+  <h1>Manual</h1>
+  <p class="sub">The maths, the keeper, the command line and every limit, on one page. The short version is on the <a href="/">front page</a>.</p>
+  <span class="sign">Read me</span>
+</header>
+<div class="manual">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#source">Source and status</a></li>
+<li><a href="#protocol">The protocol</a></li>
+<li><a href="#model">What is proven</a></li>
+<li><a href="#differences">Differences from the note</a></li>
+<li><a href="#keeper">Run a keeper</a></li>
+<li><a href="#cli">Command line</a></li>
+<li><a href="#hashes">Hash-only parts</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#tests">How we checked</a></li>
+<li><a href="#sources">Sources</a></li>
+<li><a href="#licences">Licences</a></li>
+  </ol></nav>
+  <article class="doc">
+<h2 id="source">Source and status</h2>
+<p>Crockery reimplements the two-round, ticket-based protocol of the note <a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000009-hash-based-ppss" rel="noopener">"Password-protected secret sharing from a hash function"</a> (section "Two rounds for f₀ = T − 1") from the public <a href="https://github.com/anthropics/crypto-notes" rel="noopener">crypto-notes</a> repository, which is MIT or CC0 and presented "as is". Its authors describe the repository as rough notes and working ideas. This is an independent implementation inspired by a public research note; nobody behind the note made, reviewed, audited or backs it. <strong>Crockery is not audited, and this implementation is not proven.</strong></p>
+
+<h2 id="protocol">The protocol</h2>
+<p>Notation follows the note. N = 5 keepers, any T = 3 recover, L = 8 tickets per group, cap B = 10 answers per keeper and name.</p>
+<h3>Set-up (in the owner's browser, once per name)</h3>
+<ul>
+  <li>Draw a secret s and one PRF key σ<sub>k</sub> per keeper, 32 random bytes each.</li>
+  <li>(C, K) = H2(id, s, pw). K is the key, C a check value.</li>
+  <li>For each group S of three keepers and each j = 1..L, the ticket z = (id, S, j) gives
+    u<sub>k</sub> = F(σ<sub>k</sub>; 0, z), d<sub>z</sub> = H1(z, (u<sub>k</sub>)<sub>k∈S</sub>, pw) and c<sub>z</sub> = s ⊕ ⨁<sub>k∈S</sub> F(σ<sub>k</sub>; 1, z, d<sub>z</sub>).</li>
+  <li>Keeper k receives σ<sub>k</sub>, C, and c<sub>z</sub> for the 6 groups it belongs to. The browser keeps only K.</li>
+</ul>
+<h3>Recovery with a group S</h3>
+<ol>
+  <li>Client → each keeper in S: (id, S). The keeper marks the first unused ticket for S on disk, then replies (j, u<sub>k</sub>, c<sub>z</sub>, C, its earlier marks).</li>
+  <li>The client requires equal (j, c<sub>z</sub>, C) from all three. If the keepers proposed different j, it picks one that none had marked and asks for it in one more round (the note's rule).</li>
+  <li>Client → each keeper: (j, d) with d = H1(z, (u<sub>k</sub>), pw′). The keeper answers only if it sent u<sub>k</sub> for this ticket in this same session and its count is below the cap. It counts the answer on disk, then replies r<sub>k</sub> = F(σ<sub>k</sub>; 1, z, d).</li>
+  <li>(C′, K′) = H2(id, c<sub>z</sub> ⊕ ⨁ r<sub>k</sub>, pw′). The client outputs K′ only if C′ = C.</li>
+</ol>
+<p>A client that mistyped may retry on the same ticket with a password it has not tried there; each retry costs one answer at each keeper.</p>
+
+<h2 id="model">What is proven, and where</h2>
+<p>The note's paper proves, for the protocol on paper (not for this code): with at most f ≤ T − 1 corrupt keepers, the advantage of an attacker is at most ⌊q<sub>S</sub>/(T − f)⌋/|D| plus small terms, where q<sub>S</sub> is the number of answers it gets from honest keepers and D the password dictionary. The proof is game-based and assumes a random oracle with classical queries, static corruptions, ideal channels that authenticate the server, honest clients, and keepers whose marks and counts are set atomically and never rolled back (SOUNDNESS.md, assumptions A1 to A9). It does not cover quantum queries, adaptive corruptions, side channels such as timing, or availability. The note also has proofs of the concrete statements in Lean; we did not run them.</p>
+<p>With the cap, q<sub>S</sub> ≤ B(N − f), which allows ⌊B(N − f)/(T − f)⌋ password guesses: 16, 20 and 30 for f = 0, 1, 2 here. Three or more corrupt keepers can search the dictionary offline.</p>
+
+<h2 id="differences">Every difference from the note</h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Here</th><th scope="col">In the note's programs</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>32-byte values (s, σ, u, c, C, K, d, r)</td><td>16 bytes</td><td>The note says 16-byte values are at most at the level of AES-128 key search against quantum attackers, and gives the 32-byte sizes.</td></tr>
+<tr><td>H1, H2 = cSHAKE256; F = KMAC256 keyed with σ; typed, length-prefixed encoding with a label per function</td><td>SHAKE128 over Python's repr() of the arguments</td><td>A portable injective encoding (assumption A5) with standard functions. A compatibility module reproduces the note's exact values: all 20 tickets of a vector set made by the note's own program match bit for bit.</td></tr>
+<tr><td>Name and password normalised to Unicode NFC</td><td>Raw strings</td><td>The same typed text gives the same bytes on every device.</td></tr>
+<tr><td>Channel: one-time keeper nonce, ML-KEM-768 to the keeper's pinned key, XChaCha20-Poly1305 with sequence numbers</td><td>An ideal channel</td><td>The proofs assume an ideal channel. This matches the shape the note counts as "ML-KEM-768, one ciphertext to a pinned key, server nonce". It is not forward secret.</td></tr>
+<tr><td>If a chosen ticket is taken by a recovery running at the same time, up to 3 extra rounds</td><td>One extra round</td><td>Two simultaneous recoveries otherwise both fail. Each extra round only marks one more ticket.</td></tr>
+<tr><td>At most 24 new tickets per name per keeper per hour</td><td>No limit</td><td>Slows down someone who wants to burn your tickets.</td></tr>
+<tr><td>Records stored under a keyed hash of the name; writes are fsync + rename</td><td>In memory</td><td>A copy of the disk does not list names; a crash never leaves half a record.</td></tr>
+<tr><td>A status request returns tries and tickets left for a name</td><td>None</td><td>So the owner can see how many recoveries remain. Anyone who knows the name can read these counts.</td></tr>
+<tr><td>The client retries once after a network error</td><td>None</td><td>Stale connections after a keeper restart. A duplicate is refused by the nonce and sequence numbers.</td></tr>
+<tr><td>Practice keepers (started with --practice) can lie on request and delete records after 24 hours</td><td>None</td><td>For the demo only. A normal keeper ignores the lie flag; a test checks this.</td></tr>
+</tbody></table></div>
+
+<h2 id="keeper">Run a keeper for someone</h2>
+<p>Crockery protects a person only when their five keepers are run by five different people. If a friend asks you to be one of their keepers, this is all it takes.</p>
+<h3>Start it</h3>
+<pre><code>npm install -g ./crockery-cli-0.1.0.tgz     (the file from /get)
+crockery keeper --port 5741 --data ./keeper-data</code></pre>
+<p>It prints a line like <code>crockery keeper 3f9c... on http://127.0.0.1:5741</code>. The long code is your keeper's fingerprint. Send your friend the address and read the fingerprint to them over a call or in person, so they know the key they pin is really yours.</p>
+<h3>What it keeps</h3>
+<ul>
+  <li><code>keeper-data/keeper.json</code>: your keeper's own secret seed. Keep this file private.</li>
+  <li><code>keeper-data/names/</code>: one small file per person, stored under a keyed hash of their name. For a 3-of-5 set-up with 8 tickets per group, a file is about 3.6 kB: a secret value, a check value, one 32-byte value per ticket, and the counts.</li>
+</ul>
+<p>A keeper never receives the password or the key. It sees the name during a recovery, inside the encrypted connection, and it logs nothing about requests.</p>
+<h3>Three rules for keepers</h3>
+<ol>
+  <li><strong>Never restore the names folder from an old backup.</strong> Marks on used tickets and counts of tries must never go back. A rolled-back keeper can help others guess passwords offline.</li>
+  <li><strong>Do not run two copies on the same folder</strong> or copy the folder to a second machine. Each ticket must be marked in one place.</li>
+  <li><strong>Put it behind HTTPS</strong> if it faces the internet (a reverse proxy works). The connection is already encrypted to your keeper's key; HTTPS adds a second layer of encryption around it.</li>
+</ol>
+<p>Your keeper answers at most 10 tries per name (the person picks the cap at set-up) and hands out at most 24 new tickets per name per hour.</p>
+<h2 id="cli">The command line</h2>
+<p>The package is <code>crockery-cli</code>; the command is <code>crockery</code>. It is not on the npm registry yet, so install it from the file on <a href="/get">/get</a>. Node 20 or newer.</p>
+<pre><code>npm install -g ./crockery-cli-0.1.0.tgz
+crockery help</code></pre>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Spends</th></tr></thead>
+<tbody>
+<tr><td class="mono">crockery keeper</td><td>Runs one keeper. Prints its address and key fingerprint; give both to the owner out of band.</td><td>Nothing</td></tr>
+<tr><td class="mono">crockery split</td><td>Set-up, once per name: makes the key, hands each keeper its piece, writes the card (public: addresses and fingerprints). <code>--lock FILE</code> also locks a file with the key.</td><td>Nothing</td></tr>
+<tr><td class="mono">crockery recover</td><td>Fetches the key with three keepers (<code>--use 1,3,5</code>). <code>--open FILE.crockery</code> opens a locked file.</td><td>One ticket of that group, one try at each of the three</td></tr>
+<tr><td class="mono">crockery verify</td><td>Checks each keeper's pinned key; with <code>--name</code>, how many tries and tickets are left. Re-checks the protocol against the note's vectors.</td><td>Nothing</td></tr>
+</tbody></table></div>
+<p>The name and password are typed at a hidden prompt. Exit codes: 0 ok, 2 refused, 1 error. The key is printed only with <code>--show-key</code>.</p>
+
+<h2 id="hashes">Which parts rest on hash functions only</h2>
+<ul>
+  <li><strong>Hash functions only:</strong> the password protection, the tickets, the splitting of s, the check value and the key (cSHAKE256, KMAC256), and the backup file's key derivation.</li>
+  <li><strong>Not hash functions only:</strong> the channel to each keeper (ML-KEM-768 rests on the Module-LWE lattice problem; XChaCha20-Poly1305 is a symmetric cipher); HTTPS/TLS if a keeper sits behind it; the backup file's cipher (XChaCha20-Poly1305); and Robinhood Chain itself and the wallet that pays gas there, whose signatures are not hash-based.</li>
+</ul>
+<p>We make no claim that any of this resists every future attack. The note's own limits apply, and this code adds its own.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li><strong>One operator, no protection.</strong> Keepers run by one person or company give no protection from them. The practice keepers on this site are exactly that.</li>
+  <li><strong>Lock-out.</strong> Anyone who knows the name can spend tickets (round 1) and tries (round 2). Spent tries cannot be refunded without giving more guesses to an attacker, and keepers cannot tell the owner from anyone else, because the owner has only a name and a password. The 24-per-hour limit slows this; it does not stop it. Defence in practice: keep the name private, keep another copy of what the key protects, and re-split under a new name when few recoveries are left.</li>
+  <li><strong>Tickets and tries run out.</strong> The cap counts the owner's own successful recoveries. With these settings, at most ⌊5 × 10 / 3⌋ = 16 recoveries are possible in all, and fewer if groups are uneven.</li>
+  <li><strong>Lying keepers.</strong> A keeper can make a recovery fail without being identified. It cannot make the client accept a wrong key, except with negligible probability.</li>
+  <li><strong>Rollback.</strong> A keeper restored from an old backup can hand out a used ticket again, which lets T − 1 corrupt keepers search passwords offline. Keepers must never be rolled back.</li>
+  <li><strong>Not forward secret.</strong> If a keeper's secret seed leaks later, recorded traffic to that keeper can be decrypted.</li>
+  <li><strong>JavaScript.</strong> The code is not constant-time and cannot reliably erase secrets from memory.</li>
+  <li><strong>Not audited, not proven.</strong> The proofs are about the protocol in the note's model, not about this code.</li>
+</ul>
+
+<h2 id="tests">How we checked it</h2>
+<ul>
+  <li>The note's own tests for the two-round protocol (test_protocols.py, 6 tests) pass, and its stored run ppss.out is reproduced.</li>
+  <li>Our formulas match the note's program on 20 tickets (vectors/note-ppss-compat.json).</li>
+  <li>Our tests: every group of three, the note's ticket-choice table, all refusals, a restart in the middle of a recovery, two recoveries at once, disagreement on the next ticket, the CLI end to end.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000009-hash-based-ppss" rel="noopener">Note 000009 README</a>, <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000009-hash-based-ppss/SOUNDNESS.md" rel="noopener">SOUNDNESS.md</a>, <a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000009-hash-based-ppss/code" rel="noopener">code</a>, <a href="https://github.com/anthropics/crypto-notes/blob/main/LICENSE-MIT" rel="noopener">licence</a>.</li>
+  <li><a href="https://github.com/danielmiessler/SecLists" rel="noopener">SecLists</a>, Passwords/Common-Credentials/10k-most-common.txt (MIT).</li>
+  <li><a href="https://github.com/paulmillr/noble-hashes" rel="noopener">noble-hashes</a>, <a href="https://github.com/paulmillr/noble-ciphers" rel="noopener">noble-ciphers</a>, <a href="https://github.com/paulmillr/noble-post-quantum" rel="noopener">noble-post-quantum</a>, <a href="https://github.com/paulmillr/noble-curves" rel="noopener">noble-curves</a> (front-page practice address only): the primitives.</li>
+</ul>
+
+<h2 id="licences">Licences</h2>
+<ul>
+<li>Crockery: MIT.</li>
+<li>The research note's code and text: MIT or CC0, per its repository; its MIT notice is kept in NOTICE.md.</li>
+<li>Common-password list: SecLists, MIT.</li>
+<li>Primitives: noble-hashes, noble-ciphers, noble-post-quantum, noble-curves (MIT).</li>
+<li>Type: Big Shoulders Display, Barlow, JetBrains Mono, all under the SIL Open Font License 1.1 (licence files in /fonts).</li>
+<li>The Windows download bundles the Node.js runtime under its own licence (included in the zip).</li>
+<li>All artwork (the dog, the pack, the rat, the bowl, the street) was made for this project.</li>
+</ul>
+  </article>
+</div>

@@ -1,0 +1,22 @@
+<!--meta {"title":"Pulse | Crockery","desc":"Live state of the five practice keepers behind this site, their key fingerprints, and what this build contains.","path":"/pulse","js":"pulse","page":"pulse"}-->
+<header class="page-head">
+  <h1>Pulse</h1>
+  <p class="sub">The five practice keepers behind this site, asked live from your browser every 15 seconds while this page is open.</p>
+  <span class="sign">Live</span>
+</header>
+<section class="sec" aria-labelledby="p1">
+  <h2 id="p1">Keepers</h2>
+  <p id="psum" aria-live="polite">Asking the keepers...</p>
+  <div class="lamps" id="lamps"><div class="lampk" id="lk1"><b><span class="dot"></span>Keeper 1</b><p class="st">asking...</p><p class="meta"></p></div><div class="lampk" id="lk2"><b><span class="dot"></span>Keeper 2</b><p class="st">asking...</p><p class="meta"></p></div><div class="lampk" id="lk3"><b><span class="dot"></span>Keeper 3</b><p class="st">asking...</p><p class="meta"></p></div><div class="lampk" id="lk4"><b><span class="dot"></span>Keeper 4</b><p class="st">asking...</p><p class="meta"></p></div><div class="lampk" id="lk5"><b><span class="dot"></span>Keeper 5</b><p class="st">asking...</p><p class="meta"></p></div></div>
+  <div class="honest" style="margin-top:20px"><p><strong>One machine, one operator.</strong> These five keepers are separate processes on the same computer, so they show the protocol working, not independence.</p></div>
+</section>
+<section class="sec" aria-labelledby="p2">
+  <h2 id="p2">This build</h2>
+  <div class="tablewrap"><table><tbody id="build">
+    <tr><th scope="row">Built</th><td class="mono">{{f.built}}</td></tr>
+    <tr><th scope="row">Settings</th><td>N = {{f.N}} keepers, any T = {{f.T}}, L = {{f.L}} tickets per group, cap B = {{f.B}}</td></tr>
+    <tr><th scope="row">Most guesses</th><td>{{f.guess0}}, {{f.guess1}}, {{f.guess2}} with 0, 1, 2 crooked keepers</td></tr>
+    <tr><th scope="row">Tests</th><td id="b-tests">{{btests}}</td></tr>
+    <tr><th scope="row">Token</th><td>None. Planned only; nothing is launched.</td></tr>
+  </tbody></table></div>
+</section>

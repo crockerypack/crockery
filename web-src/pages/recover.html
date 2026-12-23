@@ -1,0 +1,85 @@
+<!--meta {"title":"Recover | Crockery practice app","desc":"Make a practice key in your browser, give five pieces to five practice keepers, switch two off and fetch the key back with a name and a password.","path":"/recover","js":"recover","page":"recover"}-->
+<header class="page-head">
+  <h1>Recover</h1>
+  <p class="sub">Practice mode. Make a key, break it into five, lose two keepers, fetch it back. Nothing real is at stake.</p>
+  <span class="sign">The app</span>
+</header>
+<div class="app">
+  <ol class="rail" aria-label="Steps">
+    <li><button type="button" data-go="1" aria-current="step"><span>1</span>Name and password</button></li>
+    <li><button type="button" data-go="2"><span>2</span>Lock a backup</button></li>
+    <li><button type="button" data-go="3"><span>3</span>The five keepers</button></li>
+    <li><button type="button" data-go="4"><span>4</span>Fetch the key</button></li>
+    <li><button type="button" data-go="5"><span>5</span>Open the backup</button></li>
+  </ol>
+
+  <div class="desk">
+    <p class="statusbar" id="statusbar" aria-live="polite">No key yet. Pick a practice name and a password to start.</p>
+
+    <section class="screen" data-screen="1" aria-labelledby="s1">
+      <h2 id="s1">Name and password</h2>
+      <p>Use a made-up name and a password you use nowhere else. Never type a real seed phrase or private key here, or into any website.</p>
+      <form id="setup">
+        <div class="pair">
+          <div><label for="name">Practice name</label>
+          <input id="name" autocomplete="off" spellcheck="false" maxlength="64" required></div>
+          <div><label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="new-password" maxlength="256" required></div>
+        </div>
+        <label class="inline"><input type="checkbox" id="showpw"> Show password</label>
+        <div id="meter" aria-live="polite" class="box"><p class="fine">The meter refuses the 10,000 most common passwords, the name itself, and anything that looks like a date.</p></div>
+        <div class="act"><button class="btn" id="go" type="submit" disabled>Make a key and hand out five pieces</button></div>
+      </form>
+      <div id="made" hidden class="box"></div>
+    </section>
+
+    <section class="screen" data-screen="2" aria-labelledby="s2" hidden>
+      <h2 id="s2">Lock a practice backup</h2>
+      <p>This makes a random practice wallet secret (it controls nothing), locks it into a backup file with your new key, and then this page forgets the key.</p>
+      <div class="act"><button class="btn" id="lock" type="button" disabled>Lock it and forget the key</button></div>
+      <div id="locked" hidden class="box"></div>
+    </section>
+
+    <section class="screen" data-screen="3" aria-labelledby="s3" hidden>
+      <h2 id="s3">The five keepers</h2>
+      <p>Pick the three that fetch. Switch keepers off, or make one lie. Off means your browser stops talking to that keeper. A lying keeper changes its answer on purpose; practice keepers only do this when asked.</p>
+      <div class="board" id="board"></div>
+      <p><label class="inline"><input type="radio" name="liar" value="-1" checked> Nobody lies</label></p>
+      <p id="left" class="fine" aria-live="polite"></p>
+      <div class="act"><button class="btn" type="button" data-go="4">Next: fetch the key <span class="arr">&rarr;</span></button></div>
+    </section>
+
+    <section class="screen" data-screen="4" aria-labelledby="s4" hidden>
+      <h2 id="s4">Fetch the key</h2>
+      <p id="using" class="fine"></p>
+      <form id="recover">
+        <label for="rname">Name</label>
+        <input id="rname" autocomplete="off" spellcheck="false" maxlength="64" required>
+        <label for="rpw">Password</label>
+        <input id="rpw" type="password" autocomplete="current-password" maxlength="256" required>
+        <div class="act">
+          <button class="btn" id="rgo" type="submit">Fetch with the three chosen keepers</button>
+          <button class="btn ghost" id="again" type="button" hidden>Try another password on the same ticket</button>
+        </div>
+      </form>
+      <ol id="log" class="log" aria-live="polite"></ol>
+      <div id="result" class="box" hidden></div>
+    </section>
+
+    <section class="screen" data-screen="5" aria-labelledby="s5" hidden>
+      <h2 id="s5">Open the backup</h2>
+      <p>The fetched key opens the file you locked in step 2. If the key were wrong, the file would refuse to open.</p>
+      <div class="act"><button class="btn" id="open" type="button" disabled>Open the backup with the fetched key</button></div>
+      <div id="opened" class="box" hidden></div>
+    </section>
+    <p class="fine" style="margin-top:40px"><button class="btn ghost" id="reset" type="button">Start over on this device</button><br>Forgets the card and the backup file kept in this browser. Practice records at the keepers are deleted after 24 hours.</p>
+  </div>
+
+  <aside class="side" aria-label="The dog">
+    <div class="mini"><img src="/img/dog-head-m.webp" width="760" height="775" alt="The dog, whose visor shows the state of the recovery"><canvas id="mvisor" aria-hidden="true"></canvas></div>
+    <div>
+      <p class="cap" id="mcap">Visor: looking.</p>
+      <div class="honest"><p><strong>All five practice keepers run on one machine, run by one operator.</strong> That gives no protection from that operator. Real safety needs five keepers run by five different people.</p></div>
+    </div>
+  </aside>
+</div>

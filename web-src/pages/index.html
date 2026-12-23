@@ -1,0 +1,177 @@
+<!--meta {"title":"Crockery: any three bring it back","desc":"Your key breaks into five pieces held by five keepers. Any three bring it back with a name and a password. Two missing or crooked keepers cannot stop you or rebuild it. Practice mode, not audited.","path":"/","js":"home","page":"home","preload":"<link rel=\"preload\" as=\"image\" href=\"/img/dog-head.webp\" media=\"(min-width:761px)\"><link rel=\"preload\" as=\"image\" href=\"/img/dog-head-m.webp\" media=\"(max-width:760px)\">"}-->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-art" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" srcset="/img/city-m.webp">
+      <img class="city" src="/img/city-1280.webp" srcset="/img/city-1280.webp 1280w, /img/city.webp 2200w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <canvas id="rain"></canvas>
+  </div>
+  <ul class="hero-links" aria-label="Contract address and links"><!--HEROLINKS--></ul>
+  <div class="hero-copy">
+    <h1 id="h1">Any <em>three</em> bring it back.</h1>
+    <p class="lede">Your key is a bowl. Break it into five, give each dog a piece, and remember only a name and a password. Any three dogs fetch it back.</p>
+  </div>
+  <div class="dog" id="dog">
+    <picture>
+      <source media="(max-width:760px)" srcset="/img/dog-head-m.webp">
+      <img class="head" src="/img/dog-head.webp" width="1344" height="1371" alt="The dog: a black cyber shiba with a curved LED visor, standing in a rainy neon street">
+    </picture>
+    <canvas class="visor" id="visor" aria-hidden="true"></canvas>
+    <canvas class="blocks" id="blocks" aria-hidden="true"></canvas>
+  </div>
+  <div class="bowl-slot" id="slot" aria-hidden="true"><svg class="key-drop" viewBox="0 0 120 50" aria-hidden="true"><path d="M8 25a17 17 0 1 0 34 0a17 17 0 1 0-34 0Zm11 0a6 6 0 1 1 12 0a6 6 0 1 1-12 0ZM42 21h70v8h-8v10h-8V29h-8v7h-8v-7H42Z" fill="#DCEB1E" fill-rule="evenodd" stroke="#08090B" stroke-width="2"/></svg></div>
+  <div class="call">
+    <div class="call-box">
+      <p class="call-q" id="callq">Call three of the five dogs</p>
+      <ul class="tags" aria-labelledby="callq">
+        <li><button class="tag" type="button" aria-pressed="false" data-k="0"><img src="/img/tag-1.webp" width="112" height="128" alt=""><b>Dog 1</b><span class="lamp"></span></button></li>
+        <li><button class="tag" type="button" aria-pressed="false" data-k="1"><img src="/img/tag-2.webp" width="112" height="128" alt=""><b>Dog 2</b><span class="lamp"></span></button></li>
+        <li><button class="tag" type="button" aria-pressed="false" data-k="2"><img src="/img/tag-3.webp" width="112" height="128" alt=""><b>Dog 3</b><span class="lamp"></span></button></li>
+        <li><button class="tag" type="button" aria-pressed="false" data-k="3"><img src="/img/tag-4.webp" width="112" height="128" alt=""><b>Dog 4</b><span class="lamp"></span></button></li>
+        <li><button class="tag" type="button" aria-pressed="false" data-k="4"><img src="/img/tag-5.webp" width="112" height="128" alt=""><b>Dog 5</b><span class="lamp"></span></button></li>
+      </ul>
+      <p class="status-line" id="hstatus" aria-live="polite">The dog is waiting. Tap a dog tag, or press keys 1 to 5.</p>
+      <div class="call-row">
+        <button class="linkish" type="button" id="wrong">Try a wrong password</button>
+        <button class="linkish" type="button" id="again">Start over</button>
+        <a class="btn" href="/recover">Do it with your own password <span class="arr">&rarr;</span></a>
+      </div>
+      <p class="honest-inline">Practice only: these five dogs all run inside this browser tab, on one machine. Real safety needs five keepers run by five different people.</p>
+    </div>
+  </div>
+  <nav class="signs" aria-label="Pages">
+    <a href="/recover">Recover <small>the app</small></a>
+    <a href="/evidence">Evidence <small>it says no</small></a>
+    <a href="/manual">Manual <small>the maths</small></a>
+    <a href="/get">Get <small>CLI, Windows</small></a>
+    <a href="/pulse">Pulse <small>live keepers</small></a>
+  </nav>
+  <a class="sticker-logo" href="/" aria-label="Crockery">{{mark}}</a>
+</section>
+
+<section class="plate-sec" aria-labelledby="ca-h">
+  <div class="wrap">
+    <h2 class="sr" id="ca-h">Contract address</h2>
+    <div class="plate"><!--CA--></div>
+    <div class="facts">
+      <div><b>5</b><span>keepers, each holding one piece of your key</span></div>
+      <div><b>3</b><span>keepers needed to bring it back, any three</span></div>
+      <div><b>{{f.guess2}}</b><span>passwords a thief can ever test, even with two crooked keepers</span> <a href="#guesses">how</a></div>
+      <div><b>0</b><span>keepers that ever see your password or your key</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="run" id="run" aria-labelledby="run-h">
+  <div class="run-head"><h2 id="run-h">One bowl. Five dogs. One rat.</h2></div>
+  <div class="run-grid">
+    <ol class="run-steps">
+      <li data-s="1"><span class="n">01 Break</span><h3>The bowl breaks into five</h3><p>Your browser makes a fresh key and breaks it into five pieces. One piece alone is noise.</p><p class="data">pieces of a demo set-up made at build time: {{f.pieces}}</p></li>
+      <li data-s="2"><span class="n">02 Hand out</span><h3>Five dogs, one piece each</h3><p>Each keeper gets its own piece and a few one-time tickets. Not one of them gets your password or your key.</p></li>
+      <li data-s="3"><span class="n">03 Lose two</span><h3>Two dogs go dark</h3><p>A server dies, a friend changes phones, a keeper turns crooked. Three are still enough, so nothing is lost.</p></li>
+      <li data-s="4"><span class="n">04 The rat</span><h3>The rat gets nothing</h3><p>A thief with one piece, or two, holds noise. To test a single password it has to ask the dogs, and they count every try.</p><p class="data">piece the rat took: <b>{{f.ratPiece}}</b>, {{f.pieceBytes}} bytes, says nothing about the key</p></li>
+      <li data-s="5"><span class="n">05 Return</span><h3>Three come back</h3><p>You type the name and the password. Three dogs answer, the pieces fit, the bowl closes. Wrong password: no bowl, just a refusal.</p></li>
+      <li data-s="6"><span class="n">06 Fetch</span><h3>Fetched</h3><p>The key is back in your browser and opens your encrypted wallet backup. The keepers never saw it.</p><p><a class="btn" href="/recover">Try it on the practice keepers <span class="arr">&rarr;</span></a></p></li>
+    </ol>
+    <div class="stage-wrap" aria-hidden="true">
+      <div class="stage" id="stage" data-s="0">
+        <div class="lay s-bowl" id="sbowl"></div>
+        <div class="lay s-dog d1" style="left:2%;width:17%"><img src="/img/pack-1.webp" width="348" height="564" alt="" loading="lazy"><img class="pc" src="/img/bowl-1.webp" style="top:17%" alt="" loading="lazy"><span class="off">Offline</span></div>
+        <div class="lay s-dog d2" style="left:21%;width:17%"><img src="/img/pack-2.webp" width="353" height="715" alt="" loading="lazy"><img class="pc" src="/img/bowl-2.webp" style="top:12%" alt="" loading="lazy"><span class="off">Offline</span></div>
+        <div class="lay s-dog d3" style="left:40%;width:19%"><img src="/img/pack-3.webp" width="347" height="472" alt="" loading="lazy"><img class="pc" src="/img/bowl-3.webp" style="top:24%" alt="" loading="lazy"><span class="off">Offline</span></div>
+        <div class="lay s-dog d4" style="left:61%;width:17%"><img src="/img/pack-4.webp" width="323" height="471" alt="" loading="lazy"><img class="pc" src="/img/bowl-4.webp" style="top:30%" alt="" loading="lazy"><span class="off">Offline</span></div>
+        <div class="lay s-dog d5" style="left:80%;width:18%"><img src="/img/pack-5.webp" width="373" height="758" alt="" loading="lazy"><img class="pc" src="/img/bowl-5.webp" style="top:11%" alt="" loading="lazy"><span class="off">Offline</span></div>
+        <div class="lay s-rat"><img src="/img/rat.webp" width="760" height="677" alt="" loading="lazy"><span class="tagline">1 piece: no key</span></div>
+        <div class="lay s-fetch"><img src="/img/fetch.webp" width="1100" height="933" alt="" loading="lazy"></div>
+        <canvas class="s-pix" id="spix" width="96" height="96"></canvas>
+        <div class="s-big">Got it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guess" id="guesses" aria-labelledby="g-h">
+  <div class="wrap guess-grid">
+    <div>
+      <h2 id="g-h">A thief gets {{f.guess2}} guesses. Ever.</h2>
+      <p>Every keeper answers at most {{f.B}} tries for your name, then refuses for good. A guess needs answers from three keepers, so the tries run out fast. The numbers come from the formula in the research note, with our settings: five keepers, any three, a cap of {{f.B}}.</p>
+      <p class="formula">guesses = floor(B &times; (N &minus; f) / (T &minus; f))</p>
+      <p>Three or more crooked keepers working together can guess offline with no cap. Then only a long password helps, which is why the <a href="/recover">practice app</a> refuses common passwords, names and birthdays.</p>
+    </div>
+    <div class="ledger" role="table" aria-label="Most passwords a thief can test">
+      <div class="row" role="row"><span role="rowheader">No crooked keeper</span><div class="bar-t" role="cell" aria-hidden="true"><i style="width:{{f.w0}}%"></i></div><b role="cell">{{f.guess0}}</b></div>
+      <div class="row" role="row"><span role="rowheader">1 crooked keeper</span><div class="bar-t" role="cell" aria-hidden="true"><i style="width:{{f.w1}}%"></i></div><b role="cell">{{f.guess1}}</b></div>
+      <div class="row" role="row"><span role="rowheader">2 crooked keepers</span><div class="bar-t" role="cell" aria-hidden="true"><i style="width:{{f.w2}}%"></i></div><b role="cell">{{f.guess2}}</b></div>
+      <div class="axis" aria-hidden="true"><span></span><span><i>0</i><i>10</i><i>20</i><i>30</i><i>40</i></span><span>tries</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="l-h">
+  <div class="wrap">
+    <h2 id="l-h">What the dog can't do</h2>
+    <div class="notices">
+      <div class="notice"><h3>One owner of all five dogs</h3><p>If one person runs three or more keepers, they can guess your password offline. The practice dogs on this site all run on one machine, by one operator, so they protect you from nothing that operator might do.</p></div>
+      <div class="notice"><h3>Your name is the leash</h3><p>Anyone who knows your name can use up your tries and tickets and lock you out. Keepers hand out at most 24 tickets per name per hour, which slows this down but cannot stop it. Keep the name to yourself and keep another backup.</p></div>
+      <div class="notice"><h3>Tickets run out</h3><p>Each group of three has {{f.L}} tickets, and every recovery uses one. The app shows how many are left. When it gets low, recover and set up again under a new name.</p></div>
+      <div class="notice"><h3>A crooked dog can stall</h3><p>A keeper that lies cannot hand you a wrong key, but it can make a recovery fail without being caught. With five keepers you pick a different three.</p></div>
+      <div class="notice"><h3>Nobody audited it</h3><p>The note proves the protocol on paper, in its own model. This code is a separate implementation. It is not proven and not audited.</p></div>
+      <div class="notice"><h3>Not every part is hash-only</h3><p>The password protection and the split use only hash functions. The connection to each keeper, any HTTPS in front of it, and the chain your wallet uses do not. <a href="#parts">Which part is which</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tickets" aria-labelledby="t-h">
+  <div class="wrap">
+    <h2 id="t-h">Five ways it says no</h2>
+    <p>Each one runs live against the practice keepers when you press the button. The page shows what the keepers answered just now, not a recording.</p>
+    <ul class="tix">
+      <li><code>NO_TICKETS_FOR_SET</code><b>Two dogs alone</b><p>Two keepers cannot rebuild the key. They refuse to even start.</p></li>
+      <li><code>CHECK_FAILED</code><b>Wrong password</b><p>No key comes back, and nothing wrong comes back either.</p></li>
+      <li><code>CAP_REACHED</code><b>Over the cap</b><p>After {{f.B}} tries even the right password is refused.</p></li>
+      <li><code>TICKET_ALREADY_USED</code><b>Replayed ticket</b><p>A used ticket or a replayed message is refused.</p></li>
+      <li><code>CHECK_FAILED</code><b>A lying dog</b><p>An altered answer gives no key. Leave the liar out and three others fetch it.</p></li>
+    </ul>
+    <a class="btn" href="/evidence">Run all five <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+
+<section class="split" id="parts" aria-labelledby="p-h">
+  <div class="wrap split-grid">
+    <div>
+      <h2 id="p-h">Hash-only, and what isn't</h2>
+      <ul class="parts">
+        <li><span><strong>Password protection and the split of the key.</strong> Only SHA-3 family hash functions (cSHAKE256, KMAC256).</span></li>
+        <li class="not"><span><strong>The line to each keeper.</strong> ML-KEM-768, a lattice scheme, with XChaCha20-Poly1305. Not hash-only.</span></li>
+        <li class="not"><span><strong>HTTPS (TLS)</strong> in front of a keeper. Not hash-only.</span></li>
+        <li class="not"><span><strong>Robinhood Chain, and the wallet that pays gas.</strong> They sign with their own keys. Not hash-only.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>For a wallet backup</h3>
+      <p>The recovered key opens an encrypted backup file made in the same browser. In the app you lock a made-up practice wallet secret, forget the key, fetch it back with three keepers and open the file. No contract involved. Crockery never asks for an existing seed phrase or private key.</p>
+      <h3>From a terminal</h3>
+<pre><code>crockery keeper  --port 5741 --data ./keeper-data
+crockery split   --keepers URL1,URL2,URL3,URL4,URL5
+crockery recover --card card.json --use 1,3,5
+crockery verify  --card card.json --name</code></pre>
+      <p>Not on the npm registry yet. <a href="/get">Download the package file</a> and install it from disk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="post" aria-labelledby="o-h">
+  <div class="wrap post-grid">
+    <div>
+      <h2 id="o-h">It started as a public note</h2>
+      <p>On 22 December 2026 a public repository of cryptography research notes added <a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000009-hash-based-ppss" rel="noopener">"Password-protected secret sharing from a hash function"</a>. The <a href="https://github.com/anthropics/crypto-notes" rel="noopener">repository</a> calls its contents rough notes and working ideas, shared as they are, under MIT or CC0. They are unreviewed.</p>
+      <p>The note asks: can someone who remembers only a name and a password get a strong key back from any three of five servers, using nothing but a hash function and secure connections? Crockery is our working reading of its two-round protocol with one-time tickets. Every place where we differ is listed in the <a href="/manual#differences">manual</a>.</p>
+    </div>
+    <div class="lamp">
+      <svg class="pole" viewBox="0 0 200 560" aria-hidden="true"><path d="M92 560V70h16v490Z" fill="#1B1E22"/><path d="M92 560V70h5v490Z" fill="#2A2E33"/><path d="M100 72C100 30 130 18 170 22l-1 10c-34-3-57 7-57 40Z" fill="#1B1E22"/><path d="M150 18h40l-6 18h-28Z" fill="#2A2E33"/><path d="M156 36h22l-4 6h-14Z" fill="#DCEB1E"/><path d="M76 530h48v30H76Z" fill="#2A2E33"/><path d="M92 300h16v14H92Zm0 40h16v14H92Z" fill="#DCEB1E" opacity=".85"/></svg>
+      <ul class="stickers"><!--STICKERS--></ul>
+      <img class="post-dog" src="/img/dog-full.webp" width="1093" height="1333" alt="The dog, standing by the lamp post" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>

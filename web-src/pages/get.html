@@ -1,0 +1,30 @@
+<!--meta {"title":"Get | Crockery","desc":"Download the Crockery command line package, a portable Windows practice app, or the source. Sizes and SHA-256 computed from the files served here.","path":"/get","js":"","page":"get"}-->
+<header class="page-head">
+  <h1>Get</h1>
+  <p class="sub">Three files. The size and SHA-256 under each one are computed by this server from the exact file it serves.</p>
+  <span class="sign">Downloads</span>
+</header>
+<section class="sec" aria-label="Downloads">
+  <div class="dl"><!--DL--></div>
+</section>
+<section class="sec" aria-labelledby="g1">
+  <h2 id="g1">Command line, from the package file</h2>
+  <p>The package is called <code>crockery-cli</code> and gives you the <code>crockery</code> command. It is <strong>not on the npm registry yet</strong>, so <code>npm install crockery-cli</code> does not work today. Install the downloaded file instead (Node 20 or newer):</p>
+<pre><code>npm install -g ./crockery-cli-0.1.0.tgz
+crockery help
+crockery keeper --port 5741 --data ./keeper-data</code></pre>
+  <p>Check the file first: <code>certutil -hashfile crockery-cli-0.1.0.tgz SHA256</code> on Windows, <code>shasum -a 256 crockery-cli-0.1.0.tgz</code> on macOS and Linux. The result must match the SHA-256 above. The package has no install scripts.</p>
+</section>
+<section class="sec" aria-labelledby="g2">
+  <h2 id="g2">Windows: one double click</h2>
+  <p>Unzip, then double-click <code>crockery-practice.exe</code>. It starts five practice keepers and the practice app on your own computer (127.0.0.1 only) and opens your browser. Close the window to stop everything. Nothing is installed; the data folder sits next to the program.</p>
+  <div class="honest">
+    <p><strong>The Windows file is not code-signed.</strong> Microsoft <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/">describes SmartScreen</a> as checking downloaded programs and the signature on them, and warning when a file has no reputation yet. This file is new and unsigned, so expect that warning when you start it. Check that the file's SHA-256 matches the one above before you choose to run it anyway. If you do not want to do that, use the package file with your own Node instead.</p>
+    <p>Your five local keepers still run on one machine, yours. That is fine for practice and useless for real protection.</p>
+  </div>
+  <p>macOS and Linux: we did not test a double-click build there, so we do not offer one. Use the package file above; it runs anywhere Node 20 runs.</p>
+</section>
+<section class="sec" aria-labelledby="g3">
+  <h2 id="g3">Source</h2>
+  <p>The source zip is the same folder as the repository: run <code>npm ci</code>, then <code>npm test</code> and <code>npm start</code>. It contains no keys, no passwords and no data.</p>
+</section>

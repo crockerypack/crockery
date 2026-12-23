@@ -1,0 +1,27 @@
+# secrets
+ADMIN-PASSWORD.txt
+.env
+.env.*
+*.pem
+keeper-data/
+data/
+# outputs
+node_modules/
+web/
+dist/
+shots/
+work/
+_src/
+*.crockery
+*.opened
+card.json
+*.log
+# owner workflow files (not part of the public repo)
+BRIEF*.md
+SHARED.md
+STAGE2.md
+ASSET-PROMPTS.md
+LOG.md
+REPORT.md
+assets-src/
+assets-old-theme/

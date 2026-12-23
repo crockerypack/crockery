@@ -1,0 +1,43 @@
+{
+  "name": "crockery",
+  "version": "0.1.0",
+  "description": "Break a key into five pieces held by five keepers; any three bring it back with a name and a password. Password-protected secret sharing from a hash function. Not audited.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "crockery": "cli/crockery.mjs"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "server": "node server/server.mjs",
+    "keeper": "node cli/crockery.mjs keeper",
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "test:e2e": "node test/app.e2e.mjs",
+    "refusals": "node scripts/refusals.mjs",
+    "admin-password": "node scripts/admin-password.mjs",
+    "shots": "node scripts/shots.mjs",
+    "stop": "node scripts/stop.mjs",
+    "pack": "node scripts/pack.mjs",
+    "win": "node scripts/win-build.mjs",
+    "export": "node scripts/export-repo.mjs",
+    "pkg-smoke": "node scripts/pkg-smoke.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "evidence": "node scripts/evidence.mjs"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.5.0",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "@noble/post-quantum": "^0.8.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "1.65"
+  }
+}
