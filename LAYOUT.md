@@ -15,7 +15,7 @@ Push `repo/` as the repository root.
 | scripts/ | start, stop, build, pack, win-build, export, refusals, shots, lighthouse, marks, icons, token image, cutout, note-vectors |
 | test/ | node tests and the browser e2e |
 | vectors/note-ppss-compat.json | values made by the source note's own program |
-| logos/ | five marks, contact sheet, token image, avatar |
+| logos/ | the mark, token image, avatar |
 | docs/DIFFERENCES.md, README.md, LICENSE, NOTICE.md, LARP-AUDIT.md | |
 
 Not in the repository: data/ (keeper records, admin hash, links), ADMIN-PASSWORD.txt, web/ and dist/ (build outputs),

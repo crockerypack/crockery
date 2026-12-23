@@ -43,11 +43,10 @@ needs five keepers run by five different people.
 
 Old paths (`/practice`, `/app`, `/refusals`, `/proof`, `/docs`, `/keeper`, `/download`, `/status`) redirect.
 
-## CLI (`crockery`, package `crockery-cli`, not published yet)
+## CLI (`crockery`, package `crockery-cli`)
 
 ```sh
-npm run pack                                  # -> dist/crockery-cli-0.1.0.tgz (never publishes)
-npm install -g ./dist/crockery-cli-0.1.0.tgz
+npm install -g crockery-cli
 crockery keeper  --port 5741 --data ./keeper-data
 crockery split   --keepers URL1,URL2,URL3,URL4,URL5 --card card.json --lock wallet-backup.txt
 crockery recover --card card.json --use 1,3,5 --open wallet-backup.txt.crockery
