@@ -2,7 +2,11 @@
 
 Any three bring it back.
 
-Practice app: https://crockerypack.xyz · X: [@crockerypack](https://x.com/crockerypack)
+| | |
+|---|---|
+| Website | https://crockerypack.xyz |
+| X | [@crockerypack](https://x.com/crockerypack) |
+| Contract address | Not launched yet. It will be posted here, on the website and on X. |
 
 Your key breaks into five pieces held by five keepers. You get it back with a name and a password, even if two keepers
 are gone or crooked. No keeper sees the password or the key. Every wrong password costs one try at three keepers, and
