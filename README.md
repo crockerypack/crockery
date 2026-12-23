@@ -6,7 +6,7 @@ Any three bring it back.
 |---|---|
 | Website | https://crockerypack.xyz |
 | X | [@crockerypack](https://x.com/crockerypack) |
-| Contract address | Not launched yet. It will be posted here, on the website and on X. |
+| Contract address ($CROCKERY, Robinhood Chain) | [`0xEe31A56166Fb71B30798E7874715AB92932a96e8`](https://ponsfamily.com/launchpad/0xEe31A56166Fb71B30798E7874715AB92932a96e8) |
 
 Your key breaks into five pieces held by five keepers. You get it back with a name and a password, even if two keepers
 are gone or crooked. No keeper sees the password or the key. Every wrong password costs one try at three keepers, and
