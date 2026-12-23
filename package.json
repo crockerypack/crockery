@@ -5,6 +5,11 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "homepage": "https://crockerypack.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crockerypack/crockery.git"
+  },
   "engines": {
     "node": ">=20.19.0"
   },

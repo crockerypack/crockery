@@ -17,7 +17,7 @@ const pkg = {
   name: "crockery-cli", version: root.version,
   description: "Break a key into five pieces held by five keepers; any three bring it back with a name and a password. Not audited.",
   keywords: ["secret-sharing", "password", "ppss", "backup", "keeper", "sha3"],
-  license: "MIT", homepage: "https://crockerypack.xyz", type: "module",
+  license: "MIT", homepage: "https://crockerypack.xyz", repository: { type: "git", url: "git+https://github.com/crockerypack/crockery.git" }, type: "module",
   bin: { crockery: "cli/crockery.mjs" },
   exports: { ".": { types: "./index.d.ts", default: "./index.mjs" } },
   types: "index.d.ts",
